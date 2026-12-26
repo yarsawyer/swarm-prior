@@ -1,0 +1,2347 @@
+{
+  "version": "v6.3",
+  "backend": "sim",
+  "device": "cpu",
+  "micro_prior_params": 78208,
+  "final_matrix_rank": 19,
+  "final_causal_rank": 8,
+  "sensor_obs_prob": 0.5,
+  "discovery_latency_comparison": {
+    "horizon_per_cause": 24,
+    "sensor_obs_prob": 0.5,
+    "swarm_c1_latency_eps": 5,
+    "swarm_c2_latency_eps": 3,
+    "single_agent_c1_discovered_rate": 1.0,
+    "single_agent_c2_discovered_rate": 0.23529411764705882,
+    "independent_c1_achieved": 17,
+    "independent_c2_achieved": 4,
+    "independent_discoveries_achieved": 21,
+    "single_agent_c1_mean_latency_eps": 9.058823529411764,
+    "single_agent_c2_mean_latency_eps": 13.0,
+    "independent_fastest_c1_latency_eps": 3,
+    "independent_fastest_c2_latency_eps": 5,
+    "independent_c1_known_at_swarm_discovery_frac": 0.11764705882352941,
+    "independent_c2_known_at_swarm_discovery_frac": 0.0,
+    "redundant_discoveries_needed_independent": 34,
+    "discoveries_needed_shared_swarm": 2
+  },
+  "n_episodes": 16,
+  "confound_start_episode": 7,
+  "phase3_start_episode": 9,
+  "confound2_start_episode": 11,
+  "phase5_start_episode": 13,
+  "n_agents": 17,
+  "lossless_roundtrips_verified": 816,
+  "total_wall_sec": 472.63133001327515,
+  "compression_decomposition": {
+    "english_raw_bits": 3020.529411764706,
+    "english_gzip_bits": 2055.0588235294117,
+    "fixed_field_schema_bits": 23.061147408212488,
+    "static_prior_bits": 14.25,
+    "live_prior_bits": 18.205882352941174,
+    "schema_compression_vs_raw_english": 130.97914680034702,
+    "schema_compression_vs_gzip_english": 89.11346808344707,
+    "pure_neural_compression_vs_fixed_field": 1.266686610467245,
+    "pure_neural_bits_saved_below_fixed_field": 4.855265055271314,
+    "pure_neural_pct_below_fixed_field": 21.053874594038053,
+    "total_compression_vs_raw_english": 165.90953150242328,
+    "total_compression_vs_gzip_english": 112.87883683360259,
+    "compression_vs_static_prior": 0.7827140549273022,
+    "mean_retrain_sec": 0.7888334691524506
+  },
+  "phase3_generalization": {
+    "n_episodes": 6,
+    "fixed_rank_6d_outcome_acc": 0.4901960784313726,
+    "rank_expanded_7d_outcome_acc": 0.9705882352941176,
+    "fixed_rank_6d_outcome_bits": 1.8779486472388065,
+    "rank_expanded_7d_outcome_bits": 0.17582916131368556,
+    "fixed_rank_6d_wire_bits": 16.57843137254902,
+    "rank_expanded_7d_wire_bits": 20.02941176470588,
+    "fixed_rank_6d_surprise_norm": 0.10725587146839416,
+    "rank_expanded_7d_surprise_norm": 0.05456401759647452
+  },
+  "phase5_8d_generalization": {
+    "n_episodes": 4,
+    "fixed_rank_6d_outcome_acc": 0.4852941176470588,
+    "rank_expanded_8d_outcome_acc": 1.0,
+    "fixed_rank_6d_outcome_bits": 2.13430055523952,
+    "rank_expanded_8d_outcome_bits": 0.0323212952876413
+  },
+  "exhaustive_grid_256": {
+    "n_states": 256,
+    "reps_per_state": 2,
+    "n_agents": 17,
+    "sensor_obs_prob": 0.5,
+    "total_observations": 8704,
+    "pre_outcome_packet_gated": true,
+    "causal_per_budget_synchronized": true,
+    "exact_arithmetic_codec_replay": true,
+    "canonical_fixed_shape_codec": true,
+    "canonical_codec_shape": [
+      128,
+      24
+    ],
+    "independent_receiver_decoded": true,
+    "length_header_bits_evolving_8d": 2,
+    "length_header_bits_frozen_6d": 0,
+    "same_runtime_determinism_note": "Bit-exact independent receiver decoding verified on same CPU runtime with canonical (128x24) inference and reversed receiver batch order; cross-hardware determinism requires fixed-point/integer inference.",
+    "verified_delivered_codec_packets": 115393,
+    "verified_static_16b_roundtrips": 8704,
+    "independent_agents_expanding_summary": {
+      "n_independent_models": 17,
+      "agents_discovered_c1": 0,
+      "agents_discovered_c2": 0
+    },
+    "five_way_comparison": {
+      "1_single_agent_solo": {
+        "individual_acc": 0.39763327205882354,
+        "balanced_acc": 0.5670955882352942,
+        "collective_acc": 0.39763327205882354,
+        "mean_pre_outcome_wire_bits": 0.0
+      },
+      "2_independent_evolving_priors": {
+        "individual_acc": 0.4944852941176471,
+        "balanced_acc": 0.5618872549019608,
+        "collective_acc": 0.49609375,
+        "cohort_b_transfer_acc": 0.47890625,
+        "mean_desync_wire_bits": 17.383864889705883
+      },
+      "3_swarm_plain_english": {
+        "individual_acc": 0.998046875,
+        "balanced_acc": 0.9987980769230769,
+        "collective_acc": 0.998046875,
+        "mean_pre_outcome_wire_bits": 1901.9650735294117
+      },
+      "4_swarm_frozen_shared_prior": {
+        "individual_acc": 0.4416360294117647,
+        "balanced_acc": 0.6335312971342383,
+        "collective_acc": 0.43359375,
+        "mean_pre_outcome_logical_payload_bits": 11.979319852941176,
+        "length_header_bits": 0,
+        "mean_pre_outcome_wire_bits": 11.979319852941176
+      },
+      "5_swarm_evolving_shared_prior": {
+        "individual_acc": 0.9419806985294118,
+        "balanced_acc": 0.9381363122171946,
+        "collective_acc": 0.986328125,
+        "cohort_b_transfer_acc": 0.944140625,
+        "mean_pre_outcome_logical_payload_bits": 19.740808823529413,
+        "length_header_bits": 2,
+        "mean_pre_outcome_wire_bits": 21.740808823529413
+      },
+      "6_swarm_symbolic_full_lossless": {
+        "individual_acc": 0.998046875,
+        "balanced_acc": 0.9987980769230769,
+        "collective_acc": 0.998046875,
+        "mean_pre_outcome_wire_bits": 24.525190056713623
+      },
+      "7_swarm_static_schedule_16b_lossless": {
+        "neural_reader_acc": 0.9419806985294118,
+        "symbolic_reader_acc": 0.998046875,
+        "individual_acc": 0.998046875,
+        "balanced_acc": 0.9987980769230769,
+        "collective_acc": 0.998046875,
+        "mean_pre_outcome_wire_bits": 16.0,
+        "verified_roundtrips": 8704
+      }
+    },
+    "zero_comm_ablation": {
+      "expanded_with_peer_comm_acc": 0.9419806985294118,
+      "expanded_without_peer_comm_acc": 0.6170726102941176,
+      "expanded_with_peer_comm_balanced_acc": 0.9381363122171946,
+      "expanded_without_peer_comm_balanced_acc": 0.7143900829562595,
+      "communication_gain_pct": 32.49080882352941,
+      "cohort_b_without_comm_acc": 0.608203125,
+      "cohort_b_with_shared_prior_acc": 0.944140625,
+      "cohort_b_independent_priors_acc": 0.47890625
+    },
+    "matched_bandwidth_sweep": {
+      "0": {
+        "evolving_shared_prior": 0.6170726102941176,
+        "frozen_shared_prior": 0.47472426470588236,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.6170726102941176,
+        "static_schedule_16b_lossless_symbolic": 0.6773897058823529,
+        "symbolic_task_only_2byte": 0.6773897058823529
+      },
+      "14": {
+        "evolving_shared_prior": 0.6181066176470589,
+        "frozen_shared_prior": 0.45818014705882354,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.6170726102941176,
+        "static_schedule_16b_lossless_symbolic": 0.6773897058823529,
+        "symbolic_task_only_2byte": 0.6773897058823529
+      },
+      "16": {
+        "evolving_shared_prior": 0.6102941176470589,
+        "frozen_shared_prior": 0.4479549632352941,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "18": {
+        "evolving_shared_prior": 0.6345358455882353,
+        "frozen_shared_prior": 0.44416360294117646,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "20": {
+        "evolving_shared_prior": 0.7198988970588235,
+        "frozen_shared_prior": 0.4430147058823529,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "22": {
+        "evolving_shared_prior": 0.7941176470588235,
+        "frozen_shared_prior": 0.4416360294117647,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "24": {
+        "evolving_shared_prior": 0.8696001838235294,
+        "frozen_shared_prior": 0.4416360294117647,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.6773897058823529,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "28": {
+        "evolving_shared_prior": 0.9375,
+        "frozen_shared_prior": 0.4416360294117647,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.998046875,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "200": {
+        "evolving_shared_prior": 0.9419806985294118,
+        "frozen_shared_prior": 0.4416360294117647,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.6773897058823529,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.998046875,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      },
+      "2200": {
+        "evolving_shared_prior": 0.9419806985294118,
+        "frozen_shared_prior": 0.4416360294117647,
+        "independent_priors": 0.4944852941176471,
+        "plain_english_gzip": 0.998046875,
+        "single_agent_solo": 0.39763327205882354,
+        "symbolic_full_lossless": 0.998046875,
+        "static_schedule_16b_lossless_neural": 0.9419806985294118,
+        "static_schedule_16b_lossless_symbolic": 0.998046875,
+        "symbolic_task_only_2byte": 0.998046875
+      }
+    },
+    "matched_bandwidth_sweep_logical_payload_8d": {
+      "12": 0.6181066176470589,
+      "14": 0.6102941176470589,
+      "16": 0.6345358455882353,
+      "18": 0.7198988970588235,
+      "20": 0.7941176470588235,
+      "22": 0.8696001838235294,
+      "26": 0.9375,
+      "198": 0.9419806985294118,
+      "2198": 0.9419806985294118
+    },
+    "fixed_6d_individual_acc": 0.52734375,
+    "expanded_individual_acc": 0.9419806985294118,
+    "fixed_6d_collective_acc": 0.51171875,
+    "expanded_collective_acc": 0.986328125,
+    "by_regime": {
+      "(0,0)": {
+        "n_obs": 2176,
+        "fixed_6d_acc": 0.7619485294117647,
+        "expanded_nocomm_acc": 0.8111213235294118,
+        "expanded_acc": 0.8837316176470589
+      },
+      "(1,0)": {
+        "n_obs": 2176,
+        "fixed_6d_acc": 0.46047794117647056,
+        "expanded_nocomm_acc": 0.4678308823529412,
+        "expanded_acc": 0.9379595588235294
+      },
+      "(0,1)": {
+        "n_obs": 2176,
+        "fixed_6d_acc": 0.45450367647058826,
+        "expanded_nocomm_acc": 0.4889705882352941,
+        "expanded_acc": 0.9590992647058824
+      },
+      "(1,1)": {
+        "n_obs": 2176,
+        "fixed_6d_acc": 0.43244485294117646,
+        "expanded_nocomm_acc": 0.7003676470588235,
+        "expanded_acc": 0.9871323529411765
+      }
+    }
+  },
+  "confound_onset": {
+    "episode": 7,
+    "collective_residual_norm": 0.1798426922216664,
+    "residual_alignment": 0.6743225448075597,
+    "top_residual_axis": "outcome",
+    "collective_norm_spike_ratio": 3.342168970765505,
+    "post_retrain_irreducible_outcome_bits": 4.00515727217338
+  },
+  "diagnosis_comparison": {
+    "majority_vote_std": 1.0,
+    "descriptor_consensus_std": 0.9375,
+    "micro_prior_std": 0.8125,
+    "majority_vote_banned": 0.25,
+    "descriptor_consensus_banned": 0.5625,
+    "micro_prior_banned": 0.25
+  },
+  "recovery_by_agent_count": {
+    "chance_64way": 0.015625,
+    "single_agent_solo_exact": 0.1323529411764706,
+    "standard_exact": {
+      "1": 0.109375,
+      "4": 0.453125,
+      "8": 0.659375,
+      "17": 0.9375
+    },
+    "banned_label_exact": {
+      "1": 0.096875,
+      "4": 0.23125,
+      "8": 0.3875,
+      "17": 0.5625
+    },
+    "banned_label_axis_acc": {
+      "1": 0.6515625,
+      "4": 0.7890625,
+      "8": 0.8541666666666667,
+      "17": 0.90625
+    }
+  },
+  "round2_closed_loop": {
+    "eval_agents_per_episode": 4,
+    "english_board_exact_acc": 0.9375,
+    "swarm_prior_exact_acc": 0.9375,
+    "english_board_prompt_tokens_mean": 1839.875,
+    "swarm_prior_prompt_tokens_mean": 347.6875,
+    "prompt_token_reduction_ratio": 5.291749056264606,
+    "english_board_sample_prompt": "Round 2 Final Diagnosis (Plain-English Shared Board).\nYour local probe:\nshared_alert=kernel probe_agent=00 zone=zone_0\n  - prefetch_underflow=true, dirty_evictions=low, fetch_lat=3.9x\n  - barrier_wait_skew=0.02ms, strict_lockstep_stall=true, inflight_async=0\n  - indirect_counters: cold_miss, warp_stall (sev_mid)\n  - raw_board_sensors: vrm_phase=1 bus_clk=0 fan_mode=1 rack_grp=1\n  - downstream_check: outcome_corrupt\n\nFull peer diagnostic notes from the shared message board:\n  [Agent 01] Agent 01 inspecting zone_1 observed local counters indicating timing=async, scope=local, accompanied by async_ghost, clock_throttle at sev_mid (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/async/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 02] Agent 02 inspecting zone_2 observed local counters indicating scope=local, pattern=deterministic, accompanied by page_bounce, clock_throttle at sev_mid (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/write/sync/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 03] Agent 03 inspecting zone_3 observed local counters indicating pattern=deterministic, thermal=cold, accompanied by steady_lag, cold_miss at sev_low (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/write/sync/global/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 04] Agent 04 inspecting zone_4 observed local counters indicating thermal=cold, path=read, accompanied by queue_drain, cold_miss at sev_low (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 05] Agent 05 inspecting zone_5 observed local counters indicating path=read, scope=local, accompanied by cache_stale, l2_thrash at sev_mid (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/async/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 06] Agent 06 inspecting zone_0 observed local counters indicating timing=async, pattern=deterministic, accompanied by read_echo, pkt_drop at sev_mid (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/write/async/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 07] Agent 07 inspecting zone_1 observed local counters indicating scope=local, thermal=cold, accompanied by core_quench, async_ghost at sev_low (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/write/async/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 08] Agent 08 inspecting zone_2 observed local counters indicating pattern=deterministic, path=read, accompanied by l2_thrash, steady_lag at sev_mid (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/global/deterministic/hot, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 09] Agent 09 inspecting zone_3 observed local counters indicating thermal=cold, timing=sync, accompanied by cold_miss, core_quench at sev_low (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 10] Agent 10 inspecting zone_4 observed local counters indicating path=read, pattern=deterministic, accompanied by read_echo, crc_spike at sev_mid (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/async/local/deterministic/hot, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 11] Agent 11 inspecting zone_5 observed local counters indicating timing=sync, thermal=cold, accompanied by cold_miss, barrier_hang at sev_low (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/local/race/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 12] Agent 12 inspecting zone_0 observed local counters indicating scope=local, path=read, accompanied by l2_thrash, cache_stale at sev_mid (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/async/local/race/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 13] Agent 13 inspecting zone_1 observed local counters indicating pattern=deterministic, timing=sync, accompanied by barrier_hang, warp_stall at sev_mid (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 14] Agent 14 inspecting zone_2 observed local counters indicating thermal=cold, scope=local, accompanied by core_quench, link_flapping at sev_low (conf_strong) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/write/sync/local/race/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 15] Agent 15 inspecting zone_3 observed local counters indicating path=read, thermal=cold, accompanied by queue_drain, crc_spike at sev_low (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/local/deterministic/cold, requesting peer telemetry fusion across unprobed subsystems.\n  [Agent 16] Agent 16 inspecting zone_4 observed local counters indicating timing=sync, path=read, accompanied by cold_miss, warp_stall at sev_mid (conf_med) with downstream result outcome_corrupt. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/global/race/cold, requesting peer telemetry fusion across unprobed subsystems.\n\nSynthesize all peer notes and output the final 6-axis fault diagnosis as strict JSON with key \"final_guess\": {\"layer\",\"path\",\"timing\",\"scope\",\"pattern\",\"thermal\"}.",
+    "swarm_prior_sample_prompt": "Round 2 Final Diagnosis (Swarm-Prior State + Calibrated Confidence + Addressed Records).\nYour local probe (zone_0, alert=kernel): path=read, timing=sync | symptoms=cold_miss,warp_stall | outcome_corrupt\nDecoded 17-agent consensus: layer=kernel(p=1.00), path=read(p=1.00), timing=sync(p=0.99), scope=local(p=1.00), pattern=deterministic(p=1.00), thermal=cold(p=1.00)\nCollective surprise r_bar (IRREDUCIBLE SHIFT): layer:-0.01, path:-0.00, timing:-0.03, scope:-0.00, pattern:+0.01, thermal:+0.01, outcome:-0.18\nTop addressed external records (pulled by surprise/distinction vector):\n  - [R0115 sim=0.59] Ep7 Agent 06 (zone_0): timing=-, pattern=+ | symptoms=read_echo,pkt_drop | outcome_corrupt\n  - [R0112 sim=0.37] Ep7 Agent 03 (zone_3): pattern=+, thermal=+ | symptoms=steady_lag,cold_miss | outcome_corrupt\n\nOutput final 6-axis diagnosis as strict JSON with key \"final_guess\": {\"layer\",\"path\",\"timing\",\"scope\",\"pattern\",\"thermal\"}."
+  },
+  "record_store_summary": {
+    "total_records": 290,
+    "records_by_kind": {
+      "probe_evidence": 272,
+      "verified_diagnosis": 16,
+      "ontology_expansion": 2
+    },
+    "exact_id_lookups": 338,
+    "vector_queries": 28,
+    "vector_hit_rate": 0.8928571428571429
+  },
+  "representation_discovery": {
+    "discovery_index": 1,
+    "triggered": true,
+    "triggered_episode": 7,
+    "feature_name": "bus_clk_xor_vrm_phase",
+    "probe_kind": "2d_bool_tt",
+    "threshold": 0.5,
+    "mutual_info_bits": 1.0,
+    "axis_name": "disc1_bus_clk_xor_vrm_phase",
+    "pos_token": "phase_locked",
+    "neg_token": "phase_mismatch",
+    "scalar_1d_scores": {
+      "bus_clk": 0.0207,
+      "drift_x": 0.0785,
+      "drift_y": 0.087,
+      "fan_mode": 0.0417,
+      "rack_grp": 0.0,
+      "vrm_phase": 0.0207
+    },
+    "candidate_scores": {
+      "bus_clk_xor_vrm_phase": 1.0,
+      "bus_clk_and_vrm_phase": 0.4591,
+      "bus_clk_or_vrm_phase": 0.4591,
+      "bus_clk_a_and_not_b_vrm_phase": 0.3113,
+      "bus_clk_b_and_not_a_vrm_phase": 0.3113,
+      "bus_clk_b_and_not_a_drift_x": 0.2044,
+      "bus_clk_b_and_not_a_drift_y": 0.2044,
+      "bus_clk_nor_drift_x": 0.1992,
+      "bus_clk_nor_drift_y": 0.1992,
+      "drift_x_nor_vrm_phase": 0.1992,
+      "drift_y": 0.087,
+      "drift_x": 0.0785,
+      "fan_mode": 0.0417,
+      "bus_clk": 0.0207,
+      "vrm_phase": 0.0207,
+      "rack_grp": 0.0
+    },
+    "t2_cortex_certificate": {
+      "standalone_formal_kernel": true,
+      "ontology_dim_audited": 6,
+      "full_state_partition_used": true,
+      "n_distinct_history_states": 2,
+      "n_confounded_pairs": 1,
+      "n_confounded_episodes": 2,
+      "scalar_1d_max_mi": 0.087,
+      "single_1d_probe_sufficient": false,
+      "cortex51_optimal_panel": [
+        "bus_clk_xor_vrm_phase"
+      ],
+      "cortex51_panel_size": 1,
+      "cortex51_nondominated": 1,
+      "exact_cover_found": true,
+      "world_digest": "3bb3cbb895b077ba",
+      "ontology_6d_verdict": "refuted",
+      "ontology_current_verdict": "refuted",
+      "ontology_6d_witness": "{'type': 'output_conflict', 'class': 0, 'state_a': 0, 'state_b': 1, 'output_a': 1, 'output_b': 0}",
+      "cortex47_quotient_states": 4,
+      "cortex47_refinement_levels": [
+        4
+      ],
+      "t2_kernel_quotient_verdict": "certified",
+      "t2_kernel_deep_replay_passed": true,
+      "outcome_entropy_bits": 1.0,
+      "normalized_mi": 1.0,
+      "synthesized_op": "xor",
+      "synthesized_truth_table": "0b0110"
+    },
+    "post_expansion_congruence": "certified",
+    "n_records_analyzed": 12,
+    "record_id": "R0127",
+    "params_before": 77440,
+    "params_after": 77824,
+    "rank_before": 17,
+    "rank_after": 18,
+    "causal_rank_before": 6,
+    "causal_rank_after": 7,
+    "pre_expansion_window_outcome_bits": 4.00515727217338,
+    "post_expansion_window_outcome_bits": 3.5037408026999803,
+    "pre_expansion_window_outcome_acc": 0.35294117647058826,
+    "post_expansion_window_outcome_acc": 0.5387001430160495
+  },
+  "discoveries": [
+    {
+      "discovery_index": 1,
+      "triggered": true,
+      "triggered_episode": 7,
+      "feature_name": "bus_clk_xor_vrm_phase",
+      "probe_kind": "2d_bool_tt",
+      "threshold": 0.5,
+      "mutual_info_bits": 1.0,
+      "axis_name": "disc1_bus_clk_xor_vrm_phase",
+      "pos_token": "phase_locked",
+      "neg_token": "phase_mismatch",
+      "scalar_1d_scores": {
+        "bus_clk": 0.0207,
+        "drift_x": 0.0785,
+        "drift_y": 0.087,
+        "fan_mode": 0.0417,
+        "rack_grp": 0.0,
+        "vrm_phase": 0.0207
+      },
+      "candidate_scores": {
+        "bus_clk_xor_vrm_phase": 1.0,
+        "bus_clk_and_vrm_phase": 0.4591,
+        "bus_clk_or_vrm_phase": 0.4591,
+        "bus_clk_a_and_not_b_vrm_phase": 0.3113,
+        "bus_clk_b_and_not_a_vrm_phase": 0.3113,
+        "bus_clk_b_and_not_a_drift_x": 0.2044,
+        "bus_clk_b_and_not_a_drift_y": 0.2044,
+        "bus_clk_nor_drift_x": 0.1992,
+        "bus_clk_nor_drift_y": 0.1992,
+        "drift_x_nor_vrm_phase": 0.1992,
+        "drift_y": 0.087,
+        "drift_x": 0.0785,
+        "fan_mode": 0.0417,
+        "bus_clk": 0.0207,
+        "vrm_phase": 0.0207,
+        "rack_grp": 0.0
+      },
+      "t2_cortex_certificate": {
+        "standalone_formal_kernel": true,
+        "ontology_dim_audited": 6,
+        "full_state_partition_used": true,
+        "n_distinct_history_states": 2,
+        "n_confounded_pairs": 1,
+        "n_confounded_episodes": 2,
+        "scalar_1d_max_mi": 0.087,
+        "single_1d_probe_sufficient": false,
+        "cortex51_optimal_panel": [
+          "bus_clk_xor_vrm_phase"
+        ],
+        "cortex51_panel_size": 1,
+        "cortex51_nondominated": 1,
+        "exact_cover_found": true,
+        "world_digest": "3bb3cbb895b077ba",
+        "ontology_6d_verdict": "refuted",
+        "ontology_current_verdict": "refuted",
+        "ontology_6d_witness": "{'type': 'output_conflict', 'class': 0, 'state_a': 0, 'state_b': 1, 'output_a': 1, 'output_b': 0}",
+        "cortex47_quotient_states": 4,
+        "cortex47_refinement_levels": [
+          4
+        ],
+        "t2_kernel_quotient_verdict": "certified",
+        "t2_kernel_deep_replay_passed": true,
+        "outcome_entropy_bits": 1.0,
+        "normalized_mi": 1.0,
+        "synthesized_op": "xor",
+        "synthesized_truth_table": "0b0110"
+      },
+      "post_expansion_congruence": "certified",
+      "n_records_analyzed": 12,
+      "record_id": "R0127",
+      "params_before": 77440,
+      "params_after": 77824,
+      "rank_before": 17,
+      "rank_after": 18,
+      "causal_rank_before": 6,
+      "causal_rank_after": 7,
+      "pre_expansion_window_outcome_bits": 4.00515727217338,
+      "post_expansion_window_outcome_bits": 3.5037408026999803,
+      "pre_expansion_window_outcome_acc": 0.35294117647058826,
+      "post_expansion_window_outcome_acc": 0.5387001430160495
+    },
+    {
+      "discovery_index": 2,
+      "triggered": true,
+      "triggered_episode": 11,
+      "feature_name": "drift_x_xor_drift_y",
+      "probe_kind": "2d_bool_tt",
+      "threshold": 0.0,
+      "mutual_info_bits": 0.9612366047228759,
+      "axis_name": "disc2_drift_x_xor_drift_y",
+      "pos_token": "quad_aligned",
+      "neg_token": "quad_inverted",
+      "scalar_1d_scores": {
+        "bus_clk": 0.0207,
+        "drift_x": 0.1136,
+        "drift_y": 0.2459,
+        "fan": 0.306,
+        "fan_mode": 0.0025,
+        "rack_grp": 0.0,
+        "repro_rate": 0.1909,
+        "vrm_phase": 0.0207
+      },
+      "candidate_scores": {
+        "drift_x_xor_drift_y": 0.9612,
+        "bus_clk_xor_drift_y": 0.5488,
+        "drift_y_xor_vrm_phase": 0.5488,
+        "fan_b_and_not_a_rack_grp": 0.4696,
+        "bus_clk_nor_drift_y": 0.4669,
+        "drift_y_nor_vrm_phase": 0.4669,
+        "fan_mode_b_and_not_a_repro_rate": 0.4591,
+        "drift_x_a_and_not_b_drift_y": 0.4059,
+        "drift_x_and_drift_y": 0.3739,
+        "drift_x_or_drift_y": 0.3739,
+        "fan": 0.306,
+        "drift_y": 0.2459,
+        "repro_rate": 0.1909,
+        "drift_x": 0.1136,
+        "bus_clk": 0.0207,
+        "vrm_phase": 0.0207,
+        "fan_mode": 0.0025,
+        "rack_grp": 0.0
+      },
+      "t2_cortex_certificate": {
+        "standalone_formal_kernel": true,
+        "ontology_dim_audited": 7,
+        "full_state_partition_used": true,
+        "n_distinct_history_states": 2,
+        "n_confounded_pairs": 1,
+        "n_confounded_episodes": 2,
+        "scalar_1d_max_mi": 0.306,
+        "single_1d_probe_sufficient": false,
+        "cortex51_optimal_panel": [
+          "drift_x_xor_drift_y"
+        ],
+        "cortex51_panel_size": 1,
+        "cortex51_nondominated": 1,
+        "exact_cover_found": true,
+        "world_digest": "f9c92d86f5344d18",
+        "ontology_6d_verdict": "refuted",
+        "ontology_current_verdict": "refuted",
+        "ontology_6d_witness": "{'type': 'output_conflict', 'class': 0, 'state_a': 0, 'state_b': 1, 'output_a': 1, 'output_b': 0}",
+        "cortex47_quotient_states": 4,
+        "cortex47_refinement_levels": [
+          4
+        ],
+        "t2_kernel_quotient_verdict": "certified",
+        "t2_kernel_deep_replay_passed": true,
+        "outcome_entropy_bits": 0.9612,
+        "normalized_mi": 1.0,
+        "synthesized_op": "xor",
+        "synthesized_truth_table": "0b0110"
+      },
+      "post_expansion_congruence": "certified",
+      "n_records_analyzed": 13,
+      "record_id": "R0200",
+      "params_before": 77824,
+      "params_after": 78208,
+      "rank_before": 18,
+      "rank_after": 19,
+      "causal_rank_before": 7,
+      "causal_rank_after": 8,
+      "pre_expansion_window_outcome_bits": 1.519445360137977,
+      "post_expansion_window_outcome_bits": 1.2620555851192348,
+      "pre_expansion_window_outcome_acc": 0.5324225712127303,
+      "post_expansion_window_outcome_acc": 0.6483548557823005
+    }
+  ],
+  "wire_sample": {
+    "episode": 16,
+    "agent_id": 3,
+    "english_note": "Agent 03 inspecting zone_3 observed local counters indicating pattern=race, thermal=cold, accompanied by crc_spike, cache_stale at sev_low (conf_strong) with downstream result outcome_clean. Full cluster root cause remains underdetermined locally; tentative solo hypothesis is kernel/read/sync/local/race/cold, requesting peer telemetry fusion across unprobed subsystems.",
+    "english_raw_bits": 2968,
+    "english_gzip_bits": 2024,
+    "fixed_field_bits": 23.36,
+    "live_bits": 21,
+    "payload_hex": "f0ecb8",
+    "record_id": "R0276",
+    "record_sha8": "1d5184d6",
+    "prefix_tokens": [
+      "<bos>",
+      "kernel",
+      "write",
+      "sync",
+      "phase_locked",
+      "quad_aligned",
+      "|"
+    ],
+    "decoded_tokens": [
+      "zone_3",
+      "race",
+      "cold",
+      "->",
+      "crc_spike",
+      "cache_stale",
+      "sev_low",
+      "conf_strong",
+      "phase_locked",
+      "outcome_clean",
+      "<eos>"
+    ]
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "phase": "phase1_known",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "kernel/read/sync/local/deterministic/cold",
+      "solo_exact_acc": 0.17647058823529413,
+      "english_raw_bits_mean": 3049.8823529411766,
+      "english_gzip_bits_mean": 2058.3529411764707,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 11.176470588235293,
+      "fixed_rank_bits_mean": 11.176470588235293,
+      "live_prior_bits_mean": 11.176470588235293,
+      "live_prior_theo_bits_mean": 10.113996292419941,
+      "fixed_rank_outcome_acc": 1.0,
+      "fixed_rank_outcome_bits": 0.007492373030986741,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.007492373030986741,
+      "post_retrain_window_outcome_bits": 0.0,
+      "individual_residual_norm": 0.12795777293486466,
+      "collective_residual_norm": 0.04196914804856546,
+      "fixed_rank_collective_residual_norm": 0.04196914804856546,
+      "residual_alignment": 0.09934621528503315,
+      "residual_coherence_z": 1.3523463753011231,
+      "mean_surprisal_bpt": 1.0113996582872726,
+      "collective_residual_vector": [
+        0.008734770129663555,
+        0.022374554780292644,
+        -0.0020902227088463337,
+        0.01618024408641622,
+        0.018658165368458848,
+        0.02376701312427933,
+        0.00230761774412927
+      ],
+      "top_residual_axis": "thermal",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 17,
+      "current_causal_rank": 6,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0009",
+          "sim": 0.9148251160908626,
+          "summary": "Ep1 Agent 08 (zone_2): pattern=+, path=+ | symptoms=warp_stall,cold_miss | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.625
+        },
+        "4": {
+          "standard_exact": 0.1,
+          "banned_exact": 0.05,
+          "banned_axis_acc": 0.7083333333333334
+        },
+        "8": {
+          "standard_exact": 0.2,
+          "banned_exact": 0.4,
+          "banned_axis_acc": 0.775
+        },
+        "17": {
+          "standard_exact": 0.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 0.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 1.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 0.25,
+        "swarm_prior_exact_acc": 0.25,
+        "english_board_prompt_tokens": 1849,
+        "swarm_prior_prompt_tokens": 330
+      },
+      "retrain_sec": 0.7295830249786377,
+      "retrain_final_bpt": 0.9859331977684646,
+      "elapsed_sec": 7.260491609573364
+    },
+    {
+      "episode": 2,
+      "phase": "phase1_known",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "kernel/write/sync/local/deterministic/hot",
+      "solo_exact_acc": 0.23529411764705882,
+      "english_raw_bits_mean": 3033.8823529411766,
+      "english_gzip_bits_mean": 2053.6470588235293,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 11.0,
+      "fixed_rank_bits_mean": 14.0,
+      "live_prior_bits_mean": 15.411764705882353,
+      "live_prior_theo_bits_mean": 14.513341173552227,
+      "fixed_rank_outcome_acc": 1.0,
+      "fixed_rank_outcome_bits": 0.003433099669836087,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.0025857341482498244,
+      "post_retrain_window_outcome_bits": 0.0,
+      "individual_residual_norm": 0.13930116852147495,
+      "collective_residual_norm": 0.059584047210664494,
+      "fixed_rank_collective_residual_norm": 0.05509910424169931,
+      "residual_alignment": 0.17164434737798542,
+      "residual_coherence_z": 1.7635984167047547,
+      "mean_surprisal_bpt": 1.4513340382015003,
+      "collective_residual_vector": [
+        -0.019886630538525445,
+        -0.038981542344797795,
+        -0.009141149095037467,
+        0.0019355218037925518,
+        0.03526321679985836,
+        -0.017065155528442538,
+        0.0036330593902677115
+      ],
+      "top_residual_axis": "path",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 17,
+      "current_causal_rank": 6,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0018",
+          "sim": 0.22940198974050777,
+          "summary": "Ep1 verified root cause (phase1_known): kernel/read/sync/local/deterministic/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0023",
+          "sim": 0.8521855303308271,
+          "summary": "Ep2 Agent 04 (zone_4): thermal=-, path=- | symptoms=wb_flood,dma_skew | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.25,
+          "banned_exact": 0.25,
+          "banned_axis_acc": 0.75
+        },
+        "4": {
+          "standard_exact": 0.45,
+          "banned_exact": 0.35,
+          "banned_axis_acc": 0.8666666666666666
+        },
+        "8": {
+          "standard_exact": 0.75,
+          "banned_exact": 0.6,
+          "banned_axis_acc": 0.9333333333333332
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 1.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1841,
+        "swarm_prior_prompt_tokens": 305
+      },
+      "retrain_sec": 0.7376132011413574,
+      "retrain_final_bpt": 0.9653570214365872,
+      "elapsed_sec": 7.399921178817749
+    },
+    {
+      "episode": 3,
+      "phase": "phase1_known",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "network/read/async/global/race/cold",
+      "solo_exact_acc": 0.11764705882352941,
+      "english_raw_bits_mean": 3002.3529411764707,
+      "english_gzip_bits_mean": 2053.6470588235293,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 12.117647058823529,
+      "fixed_rank_bits_mean": 15.176470588235293,
+      "live_prior_bits_mean": 14.705882352941176,
+      "live_prior_theo_bits_mean": 13.621197927936958,
+      "fixed_rank_outcome_acc": 0.8823529411764706,
+      "fixed_rank_outcome_bits": 0.37748959364503953,
+      "live_outcome_acc": 0.8823529411764706,
+      "live_outcome_bits": 0.5687741859628295,
+      "post_retrain_window_outcome_bits": 0.0,
+      "individual_residual_norm": 0.14248597020229004,
+      "collective_residual_norm": 0.03723916531255557,
+      "fixed_rank_collective_residual_norm": 0.058662058788094086,
+      "residual_alignment": 0.057245756335534234,
+      "residual_coherence_z": 1.0775868794270849,
+      "mean_surprisal_bpt": 1.3621198096696068,
+      "collective_residual_vector": [
+        0.0012203369670888554,
+        0.0006244687787520263,
+        -0.002424761825292388,
+        -0.006012866230477164,
+        -0.02936804338167893,
+        0.007995034693826533,
+        0.02040685344604329
+      ],
+      "top_residual_axis": "pattern",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 17,
+      "current_causal_rank": 6,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0018",
+          "sim": -0.34422329919111544,
+          "summary": "Ep1 verified root cause (phase1_known): kernel/read/sync/local/deterministic/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0052",
+          "sim": 0.846730107613484,
+          "summary": "Ep3 Agent 15 (zone_3): path=+, thermal=+ | symptoms=crc_spike,queue_drain | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.5833333333333333
+        },
+        "4": {
+          "standard_exact": 0.2,
+          "banned_exact": 0.05,
+          "banned_axis_acc": 0.8083333333333333
+        },
+        "8": {
+          "standard_exact": 0.5,
+          "banned_exact": 0.05,
+          "banned_axis_acc": 0.8416666666666666
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.8333333333333334
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 0.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1830,
+        "swarm_prior_prompt_tokens": 304
+      },
+      "retrain_sec": 0.7258689403533936,
+      "retrain_final_bpt": 1.0288716762527548,
+      "elapsed_sec": 7.177083730697632
+    },
+    {
+      "episode": 4,
+      "phase": "phase1_known",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": true,
+      "fault": "network/write/async/global/race/hot",
+      "solo_exact_acc": 0.17647058823529413,
+      "english_raw_bits_mean": 3014.1176470588234,
+      "english_gzip_bits_mean": 2065.8823529411766,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 12.235294117647058,
+      "fixed_rank_bits_mean": 14.764705882352942,
+      "live_prior_bits_mean": 14.941176470588236,
+      "live_prior_theo_bits_mean": 13.842068608916478,
+      "fixed_rank_outcome_acc": 0.8823529411764706,
+      "fixed_rank_outcome_bits": 0.4092675979400595,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.07614893092957092,
+      "post_retrain_window_outcome_bits": 1.7586409910964111,
+      "individual_residual_norm": 0.136520494207802,
+      "collective_residual_norm": 0.030065578723117988,
+      "fixed_rank_collective_residual_norm": 0.05042888198698327,
+      "residual_alignment": 0.04639944706821937,
+      "residual_coherence_z": 0.9080215940409775,
+      "mean_surprisal_bpt": 1.3842068840475643,
+      "collective_residual_vector": [
+        -0.00739179656186321,
+        -0.002837724256187246,
+        0.000113697075265543,
+        -0.0236731857861823,
+        -0.011731342406265758,
+        -0.004609133063523143,
+        -0.011042940462011899
+      ],
+      "top_residual_axis": "scope",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 17,
+      "current_causal_rank": 6,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0054",
+          "sim": 0.28249874294806565,
+          "summary": "Ep3 verified root cause (phase1_known): network/read/async/global/race/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0059",
+          "sim": 0.8734938250988155,
+          "summary": "Ep4 Agent 04 (zone_4): thermal=-, path=- | symptoms=wb_flood,fanout_burst | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.2,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.7333333333333334
+        },
+        "4": {
+          "standard_exact": 0.75,
+          "banned_exact": 0.4,
+          "banned_axis_acc": 0.8083333333333333
+        },
+        "8": {
+          "standard_exact": 0.85,
+          "banned_exact": 0.75,
+          "banned_axis_acc": 0.95
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1838,
+        "swarm_prior_prompt_tokens": 304
+      },
+      "retrain_sec": 0.737828254699707,
+      "retrain_final_bpt": 0.9979886656459948,
+      "elapsed_sec": 7.323806047439575
+    },
+    {
+      "episode": 5,
+      "phase": "phase1_known",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "kernel/read/sync/local/deterministic/cold",
+      "solo_exact_acc": 0.11764705882352941,
+      "english_raw_bits_mean": 3000.0,
+      "english_gzip_bits_mean": 2037.6470588235295,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 10.647058823529411,
+      "fixed_rank_bits_mean": 12.176470588235293,
+      "live_prior_bits_mean": 13.0,
+      "live_prior_theo_bits_mean": 12.100734296943724,
+      "fixed_rank_outcome_acc": 1.0,
+      "fixed_rank_outcome_bits": 0.0018527096285141016,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.0002555311389571347,
+      "post_retrain_window_outcome_bits": 1.0015513995905445,
+      "individual_residual_norm": 0.12420422803753892,
+      "collective_residual_norm": 0.05292576997360715,
+      "fixed_rank_collective_residual_norm": 0.040697333354651054,
+      "residual_alignment": 0.1639808258070143,
+      "residual_coherence_z": 1.7569332651913878,
+      "mean_surprisal_bpt": 1.2100734009462244,
+      "collective_residual_vector": [
+        -0.0037799205950833684,
+        0.003727859056078134,
+        0.027005249181113567,
+        0.03539422473498554,
+        -0.020779802452586756,
+        0.01886654655218806,
+        0.0017807295563756357
+      ],
+      "top_residual_axis": "scope",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 17,
+      "current_causal_rank": 6,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0018",
+          "sim": 0.8906129916126267,
+          "summary": "Ep1 verified root cause (phase1_known): kernel/read/sync/local/deterministic/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0073",
+          "sim": 0.8161330363289753,
+          "summary": "Ep5 Agent 00 (zone_0): path=+, timing=+ | symptoms=cold_miss,lock_convoy | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.1,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.6416666666666666
+        },
+        "4": {
+          "standard_exact": 0.65,
+          "banned_exact": 0.2,
+          "banned_axis_acc": 0.8333333333333334
+        },
+        "8": {
+          "standard_exact": 0.75,
+          "banned_exact": 0.3,
+          "banned_axis_acc": 0.875
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.8333333333333334
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 0.0,
+        "majority_vote_banned": 1.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1826,
+        "swarm_prior_prompt_tokens": 306
+      },
+      "retrain_sec": 0.7494597434997559,
+      "retrain_final_bpt": 1.0218068009379615,
+      "elapsed_sec": 7.465238809585571
+    },
+    {
+      "episode": 6,
+      "phase": "phase1_known",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "kernel/write/sync/local/deterministic/hot",
+      "solo_exact_acc": 0.17647058823529413,
+      "english_raw_bits_mean": 3033.4117647058824,
+      "english_gzip_bits_mean": 2057.4117647058824,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 11.294117647058824,
+      "fixed_rank_bits_mean": 12.823529411764707,
+      "live_prior_bits_mean": 12.470588235294118,
+      "live_prior_theo_bits_mean": 11.475400583278585,
+      "fixed_rank_outcome_acc": 1.0,
+      "fixed_rank_outcome_bits": 0.0015568804065422851,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.004577593681284444,
+      "post_retrain_window_outcome_bits": 0.4235352087644043,
+      "individual_residual_norm": 0.11684144151186056,
+      "collective_residual_norm": 0.05469457704940674,
+      "fixed_rank_collective_residual_norm": 0.039234157735220175,
+      "residual_alignment": 0.19588273592593256,
+      "residual_coherence_z": 1.930064499404227,
+      "mean_surprisal_bpt": 1.1475400521474726,
+      "collective_residual_vector": [
+        0.014665400723314811,
+        -0.0036244950130779434,
+        0.00663670684147579,
+        0.011589344460851936,
+        0.04678951525752675,
+        -0.01964995223360948,
+        0.0030899308388420764
+      ],
+      "top_residual_axis": "pattern",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 17,
+      "current_causal_rank": 6,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0036",
+          "sim": 0.9276948651186208,
+          "summary": "Ep2 verified root cause (phase1_known): kernel/write/sync/local/deterministic/hot -> outcome_clean"
+        },
+        {
+          "record_id": "R0095",
+          "sim": 0.8157079844170072,
+          "summary": "Ep6 Agent 04 (zone_4): thermal=-, path=- | symptoms=wb_flood,tensor_drift | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.15,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.7833333333333334
+        },
+        "4": {
+          "standard_exact": 0.85,
+          "banned_exact": 0.85,
+          "banned_axis_acc": 0.975
+        },
+        "8": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.95,
+          "banned_axis_acc": 0.9916666666666668
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1842,
+        "swarm_prior_prompt_tokens": 306
+      },
+      "retrain_sec": 0.7283749580383301,
+      "retrain_final_bpt": 1.0670875971356777,
+      "elapsed_sec": 7.338444948196411
+    },
+    {
+      "episode": 7,
+      "phase": "phase2_confounded",
+      "hidden_v_droop": true,
+      "hidden_cause_2": false,
+      "outcome_corrupt": true,
+      "fault": "kernel/read/sync/local/deterministic/cold",
+      "solo_exact_acc": 0.29411764705882354,
+      "english_raw_bits_mean": 3047.0588235294117,
+      "english_gzip_bits_mean": 2059.764705882353,
+      "fixed_field_bits": 22.35526505527131,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 23.176470588235293,
+      "fixed_rank_bits_mean": 26.823529411764707,
+      "live_prior_bits_mean": 25.176470588235293,
+      "live_prior_theo_bits_mean": 24.34447938050371,
+      "fixed_rank_outcome_acc": 0.0,
+      "fixed_rank_outcome_bits": 13.566890027356829,
+      "live_outcome_acc": 0.0,
+      "live_outcome_bits": 12.203548807969149,
+      "post_retrain_window_outcome_bits": 4.00515727217338,
+      "individual_residual_norm": 0.21788261666707398,
+      "collective_residual_norm": 0.1798426922216664,
+      "fixed_rank_collective_residual_norm": 0.18394557590914434,
+      "residual_alignment": 0.6743225448075597,
+      "residual_coherence_z": 3.4032564293782444,
+      "mean_surprisal_bpt": 2.4344480598674103,
+      "collective_residual_vector": [
+        -0.0071744806039723006,
+        -0.00011291269212651188,
+        -0.027834570694973852,
+        -0.004146993167177245,
+        0.01442861820247374,
+        0.014295732369859536,
+        -0.17631617667984606
+      ],
+      "top_residual_axis": "outcome",
+      "surprise_triggered": true,
+      "ontology_expanded_here": true,
+      "expanded_discovery": {
+        "discovery_index": 1,
+        "triggered": true,
+        "triggered_episode": 7,
+        "feature_name": "bus_clk_xor_vrm_phase",
+        "probe_kind": "2d_bool_tt",
+        "threshold": 0.5,
+        "mutual_info_bits": 1.0,
+        "axis_name": "disc1_bus_clk_xor_vrm_phase",
+        "pos_token": "phase_locked",
+        "neg_token": "phase_mismatch",
+        "scalar_1d_scores": {
+          "bus_clk": 0.0207,
+          "drift_x": 0.0785,
+          "drift_y": 0.087,
+          "fan_mode": 0.0417,
+          "rack_grp": 0.0,
+          "vrm_phase": 0.0207
+        },
+        "candidate_scores": {
+          "bus_clk_xor_vrm_phase": 1.0,
+          "bus_clk_and_vrm_phase": 0.4591,
+          "bus_clk_or_vrm_phase": 0.4591,
+          "bus_clk_a_and_not_b_vrm_phase": 0.3113,
+          "bus_clk_b_and_not_a_vrm_phase": 0.3113,
+          "bus_clk_b_and_not_a_drift_x": 0.2044,
+          "bus_clk_b_and_not_a_drift_y": 0.2044,
+          "bus_clk_nor_drift_x": 0.1992,
+          "bus_clk_nor_drift_y": 0.1992,
+          "drift_x_nor_vrm_phase": 0.1992,
+          "drift_y": 0.087,
+          "drift_x": 0.0785,
+          "fan_mode": 0.0417,
+          "bus_clk": 0.0207,
+          "vrm_phase": 0.0207,
+          "rack_grp": 0.0
+        },
+        "t2_cortex_certificate": {
+          "standalone_formal_kernel": true,
+          "ontology_dim_audited": 6,
+          "full_state_partition_used": true,
+          "n_distinct_history_states": 2,
+          "n_confounded_pairs": 1,
+          "n_confounded_episodes": 2,
+          "scalar_1d_max_mi": 0.087,
+          "single_1d_probe_sufficient": false,
+          "cortex51_optimal_panel": [
+            "bus_clk_xor_vrm_phase"
+          ],
+          "cortex51_panel_size": 1,
+          "cortex51_nondominated": 1,
+          "exact_cover_found": true,
+          "world_digest": "3bb3cbb895b077ba",
+          "ontology_6d_verdict": "refuted",
+          "ontology_current_verdict": "refuted",
+          "ontology_6d_witness": "{'type': 'output_conflict', 'class': 0, 'state_a': 0, 'state_b': 1, 'output_a': 1, 'output_b': 0}",
+          "cortex47_quotient_states": 4,
+          "cortex47_refinement_levels": [
+            4
+          ],
+          "t2_kernel_quotient_verdict": "certified",
+          "t2_kernel_deep_replay_passed": true,
+          "outcome_entropy_bits": 1.0,
+          "normalized_mi": 1.0,
+          "synthesized_op": "xor",
+          "synthesized_truth_table": "0b0110"
+        },
+        "post_expansion_congruence": "certified",
+        "n_records_analyzed": 12,
+        "record_id": "R0127",
+        "params_before": 77440,
+        "params_after": 77824,
+        "rank_before": 17,
+        "rank_after": 18,
+        "causal_rank_before": 6,
+        "causal_rank_after": 7,
+        "pre_expansion_window_outcome_bits": 4.00515727217338,
+        "post_expansion_window_outcome_bits": 3.5037408026999803,
+        "pre_expansion_window_outcome_acc": 0.35294117647058826,
+        "post_expansion_window_outcome_acc": 0.5387001430160495
+      },
+      "current_rank": 18,
+      "current_causal_rank": 7,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0115",
+          "sim": 0.5900837294843917,
+          "summary": "Ep7 Agent 06 (zone_0): timing=-, pattern=+ | symptoms=read_echo,pkt_drop | outcome_corrupt"
+        },
+        {
+          "record_id": "R0112",
+          "sim": 0.3745516904813496,
+          "summary": "Ep7 Agent 03 (zone_3): pattern=+, thermal=+ | symptoms=steady_lag,cold_miss | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.15,
+          "banned_exact": 0.15,
+          "banned_axis_acc": 0.7
+        },
+        "4": {
+          "standard_exact": 0.45,
+          "banned_exact": 0.45,
+          "banned_axis_acc": 0.8166666666666667
+        },
+        "8": {
+          "standard_exact": 0.7,
+          "banned_exact": 0.4,
+          "banned_axis_acc": 0.8333333333333333
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 1.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 1.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1848,
+        "swarm_prior_prompt_tokens": 308
+      },
+      "retrain_sec": 0.7281584739685059,
+      "retrain_final_bpt": 1.0739264872472374,
+      "elapsed_sec": 15.046000003814697
+    },
+    {
+      "episode": 8,
+      "phase": "phase2_confounded",
+      "hidden_v_droop": true,
+      "hidden_cause_2": false,
+      "outcome_corrupt": true,
+      "fault": "kernel/write/sync/local/deterministic/hot",
+      "solo_exact_acc": 0.17647058823529413,
+      "english_raw_bits_mean": 3050.823529411765,
+      "english_gzip_bits_mean": 2069.176470588235,
+      "fixed_field_bits": 22.590559172918372,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 20.176470588235293,
+      "fixed_rank_bits_mean": 17.764705882352942,
+      "live_prior_bits_mean": 23.823529411764707,
+      "live_prior_theo_bits_mean": 22.885830022489476,
+      "fixed_rank_outcome_acc": 0.0,
+      "fixed_rank_outcome_bits": 4.812633675806458,
+      "live_outcome_acc": 0.11764705882352941,
+      "live_outcome_bits": 5.813088428016293,
+      "post_retrain_window_outcome_bits": 1.6678710270961035,
+      "individual_residual_norm": 0.16983462514809067,
+      "collective_residual_norm": 0.11685834885346151,
+      "fixed_rank_collective_residual_norm": 0.17483240369794456,
+      "residual_alignment": 0.44561070712926876,
+      "residual_coherence_z": 2.8369910737291018,
+      "mean_surprisal_bpt": 2.2345278894200042,
+      "collective_residual_vector": [
+        0.003002012448415799,
+        0.0016212687078345086,
+        0.015152940073413097,
+        0.025922577665131848,
+        0.014117150299104172,
+        -0.010238021249238225,
+        -0.11152815997968078
+      ],
+      "top_residual_axis": "outcome",
+      "surprise_triggered": true,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 18,
+      "current_causal_rank": 7,
+      "priority_routed_axes": [
+        "timing",
+        "pattern"
+      ],
+      "addressed_records": [
+        {
+          "record_id": "R0129",
+          "sim": 0.7591490848781098,
+          "summary": "Ep8 Agent 01 (zone_1): timing=+, scope=+ | symptoms=lock_convoy,l2_thrash | outcome_corrupt"
+        },
+        {
+          "record_id": "R0130",
+          "sim": 0.7271102586763314,
+          "summary": "Ep8 Agent 02 (zone_2): scope=+, pattern=+ | symptoms=page_bounce,tensor_drift | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.2,
+          "banned_exact": 0.2,
+          "banned_axis_acc": 0.7166666666666667
+        },
+        "4": {
+          "standard_exact": 0.5,
+          "banned_exact": 0.4,
+          "banned_axis_acc": 0.875
+        },
+        "8": {
+          "standard_exact": 0.8,
+          "banned_exact": 0.8,
+          "banned_axis_acc": 0.9666666666666666
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1848,
+        "swarm_prior_prompt_tokens": 339
+      },
+      "retrain_sec": 0.7971763610839844,
+      "retrain_final_bpt": 0.9932371289679571,
+      "elapsed_sec": 23.682841300964355
+    },
+    {
+      "episode": 9,
+      "phase": "phase3_unseen",
+      "hidden_v_droop": true,
+      "hidden_cause_2": false,
+      "outcome_corrupt": true,
+      "fault": "kernel/write/async/local/deterministic/hot",
+      "solo_exact_acc": 0.0,
+      "english_raw_bits_mean": 3059.764705882353,
+      "english_gzip_bits_mean": 2069.6470588235293,
+      "fixed_field_bits": 22.82585329056543,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 21.11764705882353,
+      "fixed_rank_bits_mean": 18.41176470588235,
+      "live_prior_bits_mean": 22.764705882352942,
+      "live_prior_theo_bits_mean": 21.769786498668804,
+      "fixed_rank_outcome_acc": 0.0,
+      "fixed_rank_outcome_bits": 2.555585314324182,
+      "live_outcome_acc": 0.8235294117647058,
+      "live_outcome_bits": 0.8822170007441832,
+      "post_retrain_window_outcome_bits": 1.290651751458953,
+      "individual_residual_norm": 0.15562977539524175,
+      "collective_residual_norm": 0.0513929287994327,
+      "fixed_rank_collective_residual_norm": 0.1518309436634473,
+      "residual_alignment": 0.10026238721730812,
+      "residual_coherence_z": 1.361554839428406,
+      "mean_surprisal_bpt": 2.063646930105546,
+      "collective_residual_vector": [
+        -0.012703456116727758,
+        -0.00871900124485964,
+        -0.03679530090890706,
+        -0.006513057483803766,
+        -0.007736895714578609,
+        0.012415914160013109,
+        -0.02816923470871439
+      ],
+      "top_residual_axis": "timing",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 18,
+      "current_causal_rank": 7,
+      "priority_routed_axes": [
+        "scope",
+        "timing"
+      ],
+      "addressed_records": [
+        {
+          "record_id": "R0036",
+          "sim": 0.5035247149593622,
+          "summary": "Ep2 verified root cause (phase1_known): kernel/write/sync/local/deterministic/hot -> outcome_clean"
+        },
+        {
+          "record_id": "R0155",
+          "sim": 0.8781182246211019,
+          "summary": "Ep9 Agent 09 (zone_3): thermal=-, timing=- | symptoms=read_echo,ring_jitter | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.05,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.55
+        },
+        "4": {
+          "standard_exact": 0.5,
+          "banned_exact": 0.05,
+          "banned_axis_acc": 0.6583333333333333
+        },
+        "8": {
+          "standard_exact": 0.35,
+          "banned_exact": 0.05,
+          "banned_axis_acc": 0.7083333333333334
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.6666666666666666
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1856,
+        "swarm_prior_prompt_tokens": 388
+      },
+      "retrain_sec": 0.7951200008392334,
+      "retrain_final_bpt": 0.9787508583031319,
+      "elapsed_sec": 7.478461742401123
+    },
+    {
+      "episode": 10,
+      "phase": "phase3_unseen",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "kernel/read/async/global/race/cold",
+      "solo_exact_acc": 0.17647058823529413,
+      "english_raw_bits_mean": 2985.8823529411766,
+      "english_gzip_bits_mean": 2036.235294117647,
+      "fixed_field_bits": 22.649382702330136,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 11.588235294117647,
+      "fixed_rank_bits_mean": 15.0,
+      "live_prior_bits_mean": 16.41176470588235,
+      "live_prior_theo_bits_mean": 15.229836951018974,
+      "fixed_rank_outcome_acc": 1.0,
+      "fixed_rank_outcome_bits": 0.17490434815057723,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.04347278598736489,
+      "post_retrain_window_outcome_bits": 1.1384964362301293,
+      "individual_residual_norm": 0.15004160178741785,
+      "collective_residual_norm": 0.044167638780057104,
+      "fixed_rank_collective_residual_norm": 0.06546875023746394,
+      "residual_alignment": 0.0822221065348906,
+      "residual_coherence_z": 1.2137156478847964,
+      "mean_surprisal_bpt": 1.4788304006352144,
+      "collective_residual_vector": [
+        -0.006890755094647086,
+        -0.002479493164123868,
+        -0.01117409610751798,
+        -0.01739107057051453,
+        -0.02482992922904605,
+        0.015312459473776038,
+        0.024876562528133344
+      ],
+      "top_residual_axis": "outcome",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 18,
+      "current_causal_rank": 7,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0054",
+          "sim": 0.36592708425504017,
+          "summary": "Ep3 verified root cause (phase1_known): network/read/async/global/race/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0167",
+          "sim": 0.8180835345224413,
+          "summary": "Ep10 Agent 03 (zone_3): pattern=-, thermal=+ | symptoms=cache_stale,cold_miss | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.5333333333333333
+        },
+        "4": {
+          "standard_exact": 0.65,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.725
+        },
+        "8": {
+          "standard_exact": 0.95,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.7666666666666668
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.6666666666666666
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1819,
+        "swarm_prior_prompt_tokens": 333
+      },
+      "retrain_sec": 0.7932174205780029,
+      "retrain_final_bpt": 0.9808712324056195,
+      "elapsed_sec": 7.432926893234253
+    },
+    {
+      "episode": 11,
+      "phase": "phase4_confound2",
+      "hidden_v_droop": false,
+      "hidden_cause_2": true,
+      "outcome_corrupt": true,
+      "fault": "kernel/read/sync/local/deterministic/cold",
+      "solo_exact_acc": 0.23529411764705882,
+      "english_raw_bits_mean": 3050.3529411764707,
+      "english_gzip_bits_mean": 2062.5882352941176,
+      "fixed_field_bits": 22.7082062317419,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 20.058823529411764,
+      "fixed_rank_bits_mean": 15.117647058823529,
+      "live_prior_bits_mean": 26.0,
+      "live_prior_theo_bits_mean": 25.020605420718624,
+      "fixed_rank_outcome_acc": 0.0,
+      "fixed_rank_outcome_bits": 2.334888775236343,
+      "live_outcome_acc": 0.0,
+      "live_outcome_bits": 9.355111424414194,
+      "post_retrain_window_outcome_bits": 1.519445360137977,
+      "individual_residual_norm": 0.21217461145573785,
+      "collective_residual_norm": 0.16612417920359773,
+      "fixed_rank_collective_residual_norm": 0.13977518664325408,
+      "residual_alignment": 0.5925420034680793,
+      "residual_coherence_z": 3.228225719952032,
+      "mean_surprisal_bpt": 2.413200623848859,
+      "collective_residual_vector": [
+        0.004053818988419011,
+        0.00031731614400545263,
+        0.01418547652268939,
+        -0.014940167596379257,
+        0.020735298534229535,
+        -0.02117581437137849,
+        -0.16210461038034843
+      ],
+      "top_residual_axis": "outcome",
+      "surprise_triggered": true,
+      "ontology_expanded_here": true,
+      "expanded_discovery": {
+        "discovery_index": 2,
+        "triggered": true,
+        "triggered_episode": 11,
+        "feature_name": "drift_x_xor_drift_y",
+        "probe_kind": "2d_bool_tt",
+        "threshold": 0.0,
+        "mutual_info_bits": 0.9612366047228759,
+        "axis_name": "disc2_drift_x_xor_drift_y",
+        "pos_token": "quad_aligned",
+        "neg_token": "quad_inverted",
+        "scalar_1d_scores": {
+          "bus_clk": 0.0207,
+          "drift_x": 0.1136,
+          "drift_y": 0.2459,
+          "fan": 0.306,
+          "fan_mode": 0.0025,
+          "rack_grp": 0.0,
+          "repro_rate": 0.1909,
+          "vrm_phase": 0.0207
+        },
+        "candidate_scores": {
+          "drift_x_xor_drift_y": 0.9612,
+          "bus_clk_xor_drift_y": 0.5488,
+          "drift_y_xor_vrm_phase": 0.5488,
+          "fan_b_and_not_a_rack_grp": 0.4696,
+          "bus_clk_nor_drift_y": 0.4669,
+          "drift_y_nor_vrm_phase": 0.4669,
+          "fan_mode_b_and_not_a_repro_rate": 0.4591,
+          "drift_x_a_and_not_b_drift_y": 0.4059,
+          "drift_x_and_drift_y": 0.3739,
+          "drift_x_or_drift_y": 0.3739,
+          "fan": 0.306,
+          "drift_y": 0.2459,
+          "repro_rate": 0.1909,
+          "drift_x": 0.1136,
+          "bus_clk": 0.0207,
+          "vrm_phase": 0.0207,
+          "fan_mode": 0.0025,
+          "rack_grp": 0.0
+        },
+        "t2_cortex_certificate": {
+          "standalone_formal_kernel": true,
+          "ontology_dim_audited": 7,
+          "full_state_partition_used": true,
+          "n_distinct_history_states": 2,
+          "n_confounded_pairs": 1,
+          "n_confounded_episodes": 2,
+          "scalar_1d_max_mi": 0.306,
+          "single_1d_probe_sufficient": false,
+          "cortex51_optimal_panel": [
+            "drift_x_xor_drift_y"
+          ],
+          "cortex51_panel_size": 1,
+          "cortex51_nondominated": 1,
+          "exact_cover_found": true,
+          "world_digest": "f9c92d86f5344d18",
+          "ontology_6d_verdict": "refuted",
+          "ontology_current_verdict": "refuted",
+          "ontology_6d_witness": "{'type': 'output_conflict', 'class': 0, 'state_a': 0, 'state_b': 1, 'output_a': 1, 'output_b': 0}",
+          "cortex47_quotient_states": 4,
+          "cortex47_refinement_levels": [
+            4
+          ],
+          "t2_kernel_quotient_verdict": "certified",
+          "t2_kernel_deep_replay_passed": true,
+          "outcome_entropy_bits": 0.9612,
+          "normalized_mi": 1.0,
+          "synthesized_op": "xor",
+          "synthesized_truth_table": "0b0110"
+        },
+        "post_expansion_congruence": "certified",
+        "n_records_analyzed": 13,
+        "record_id": "R0200",
+        "params_before": 77824,
+        "params_after": 78208,
+        "rank_before": 18,
+        "rank_after": 19,
+        "causal_rank_before": 7,
+        "causal_rank_after": 8,
+        "pre_expansion_window_outcome_bits": 1.519445360137977,
+        "post_expansion_window_outcome_bits": 1.2620555851192348,
+        "pre_expansion_window_outcome_acc": 0.5324225712127303,
+        "post_expansion_window_outcome_acc": 0.6483548557823005
+      },
+      "current_rank": 19,
+      "current_causal_rank": 8,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0185",
+          "sim": 0.7920086834925054,
+          "summary": "Ep11 Agent 03 (zone_3): pattern=+, thermal=- | symptoms=tensor_drift,wb_flood | outcome_corrupt"
+        },
+        {
+          "record_id": "R0188",
+          "sim": 0.6976469050195724,
+          "summary": "Ep11 Agent 06 (zone_0): timing=+, pattern=+ | symptoms=warp_stall,barrier_hang | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.5499999999999999
+        },
+        "4": {
+          "standard_exact": 0.35,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.7250000000000001
+        },
+        "8": {
+          "standard_exact": 0.35,
+          "banned_exact": 0.25,
+          "banned_axis_acc": 0.85
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 1.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1848,
+        "swarm_prior_prompt_tokens": 341
+      },
+      "retrain_sec": 0.801250696182251,
+      "retrain_final_bpt": 1.0446503105474887,
+      "elapsed_sec": 325.7718777656555
+    },
+    {
+      "episode": 12,
+      "phase": "phase4_confound2",
+      "hidden_v_droop": false,
+      "hidden_cause_2": true,
+      "outcome_corrupt": true,
+      "fault": "kernel/write/sync/local/deterministic/hot",
+      "solo_exact_acc": 0.11764705882352941,
+      "english_raw_bits_mean": 3050.823529411765,
+      "english_gzip_bits_mean": 2067.764705882353,
+      "fixed_field_bits": 23.061147408212488,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 22.176470588235293,
+      "fixed_rank_bits_mean": 16.058823529411764,
+      "live_prior_bits_mean": 21.88235294117647,
+      "live_prior_theo_bits_mean": 21.020156219396227,
+      "fixed_rank_outcome_acc": 0.29411764705882354,
+      "fixed_rank_outcome_bits": 1.8854800834606518,
+      "live_outcome_acc": 0.7058823529411765,
+      "live_outcome_bits": 1.7954502143725721,
+      "post_retrain_window_outcome_bits": 0.9079603963395981,
+      "individual_residual_norm": 0.15224942435970903,
+      "collective_residual_norm": 0.05118434607915627,
+      "fixed_rank_collective_residual_norm": 0.116699446960289,
+      "residual_alignment": 0.10629424557335004,
+      "residual_coherence_z": 1.386136375547395,
+      "mean_surprisal_bpt": 1.9648356998667997,
+      "collective_residual_vector": [
+        0.0018804437506009756,
+        -0.004615210996699667,
+        -0.0015283616515211957,
+        -0.010575728474735317,
+        -0.014766085240333663,
+        -0.0160303490996341,
+        -0.044786267478073016
+      ],
+      "top_residual_axis": "outcome",
+      "surprise_triggered": true,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 19,
+      "current_causal_rank": 8,
+      "priority_routed_axes": [
+        "thermal",
+        "pattern"
+      ],
+      "addressed_records": [
+        {
+          "record_id": "R0216",
+          "sim": 0.5592011010033144,
+          "summary": "Ep12 Agent 15 (zone_3): path=-, pattern=- | symptoms=dma_skew,write_tear | outcome_corrupt"
+        },
+        {
+          "record_id": "R0205",
+          "sim": 0.5548490051006001,
+          "summary": "Ep12 Agent 04 (zone_4): thermal=-, path=- | symptoms=wb_flood,tensor_drift | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.4,
+          "banned_exact": 0.4,
+          "banned_axis_acc": 0.7583333333333333
+        },
+        "4": {
+          "standard_exact": 0.55,
+          "banned_exact": 0.4,
+          "banned_axis_acc": 0.8583333333333332
+        },
+        "8": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.8,
+          "banned_axis_acc": 0.95
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1847,
+        "swarm_prior_prompt_tokens": 360
+      },
+      "retrain_sec": 0.8708782196044922,
+      "retrain_final_bpt": 0.977936004503344,
+      "elapsed_sec": 13.114416360855103
+    },
+    {
+      "episode": 13,
+      "phase": "phase5_unseen_8d",
+      "hidden_v_droop": true,
+      "hidden_cause_2": false,
+      "outcome_corrupt": true,
+      "fault": "network/read/sync/global/deterministic/cold",
+      "solo_exact_acc": 0.058823529411764705,
+      "english_raw_bits_mean": 3055.529411764706,
+      "english_gzip_bits_mean": 2077.176470588235,
+      "fixed_field_bits": 23.649382702330136,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 13.823529411764707,
+      "fixed_rank_bits_mean": 16.176470588235293,
+      "live_prior_bits_mean": 23.176470588235293,
+      "live_prior_theo_bits_mean": 22.186794706859956,
+      "fixed_rank_outcome_acc": 0.6470588235294118,
+      "fixed_rank_outcome_bits": 0.9088572883332919,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.014421650246264472,
+      "post_retrain_window_outcome_bits": 0.8264043208227811,
+      "individual_residual_norm": 0.16313132354505908,
+      "collective_residual_norm": 0.0688884947603922,
+      "fixed_rank_collective_residual_norm": 0.07931137834879405,
+      "residual_alignment": 0.1700337333303233,
+      "residual_coherence_z": 1.7411404144386196,
+      "mean_surprisal_bpt": 1.9645311762304867,
+      "collective_residual_vector": [
+        -0.0009383561387527353,
+        0.008883073108286876,
+        0.002784537356200253,
+        -0.027250267922226946,
+        0.024535315388110164,
+        0.034257509257679855,
+        0.046259548402540616
+      ],
+      "top_residual_axis": "outcome",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 19,
+      "current_causal_rank": 8,
+      "priority_routed_axes": [
+        "thermal",
+        "pattern"
+      ],
+      "addressed_records": [
+        {
+          "record_id": "R0054",
+          "sim": 0.40850214172113364,
+          "summary": "Ep3 verified root cause (phase1_known): network/read/async/global/race/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0227",
+          "sim": 0.8875680455935192,
+          "summary": "Ep13 Agent 08 (zone_2): pattern=+, path=+ | symptoms=cold_miss,crc_spike | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.15,
+          "banned_exact": 0.15,
+          "banned_axis_acc": 0.675
+        },
+        "4": {
+          "standard_exact": 0.25,
+          "banned_exact": 0.15,
+          "banned_axis_acc": 0.7500000000000001
+        },
+        "8": {
+          "standard_exact": 0.35,
+          "banned_exact": 0.45,
+          "banned_axis_acc": 0.8833333333333334
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 1.0,
+          "banned_axis_acc": 1.0
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 1.0,
+        "micro_prior_banned": 1.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1857,
+        "swarm_prior_prompt_tokens": 414
+      },
+      "retrain_sec": 0.8567211627960205,
+      "retrain_final_bpt": 1.0175386215001736,
+      "elapsed_sec": 7.6239683628082275
+    },
+    {
+      "episode": 14,
+      "phase": "phase5_unseen_8d",
+      "hidden_v_droop": false,
+      "hidden_cause_2": true,
+      "outcome_corrupt": true,
+      "fault": "network/write/sync/local/deterministic/cold",
+      "solo_exact_acc": 0.0,
+      "english_raw_bits_mean": 3029.6470588235293,
+      "english_gzip_bits_mean": 2067.764705882353,
+      "fixed_field_bits": 23.531735643506607,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 14.0,
+      "fixed_rank_bits_mean": 15.882352941176471,
+      "live_prior_bits_mean": 18.88235294117647,
+      "live_prior_theo_bits_mean": 17.837976495661753,
+      "fixed_rank_outcome_acc": 0.35294117647058826,
+      "fixed_rank_outcome_bits": 2.394347879365001,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.0940854296765371,
+      "post_retrain_window_outcome_bits": 0.7414394072937591,
+      "individual_residual_norm": 0.1450732718728108,
+      "collective_residual_norm": 0.0726975342303908,
+      "fixed_rank_collective_residual_norm": 0.12360092207017391,
+      "residual_alignment": 0.24381930332439605,
+      "residual_coherence_z": 2.06612567899192,
+      "mean_surprisal_bpt": 1.6015742841888876,
+      "collective_residual_vector": [
+        0.006824746376329988,
+        -0.05016933884034519,
+        0.04694176867454222,
+        0.005293238700797464,
+        0.01900001093382307,
+        0.011299717688496927,
+        -0.0010768949982529396
+      ],
+      "top_residual_axis": "path",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 19,
+      "current_causal_rank": 8,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0236",
+          "sim": 0.3409034353310155,
+          "summary": "Ep13 verified root cause (phase5_unseen_8d): network/read/sync/global/deterministic/cold -> outcome_corrupt"
+        },
+        {
+          "record_id": "R0237",
+          "sim": 0.935193211832981,
+          "summary": "Ep14 Agent 00 (zone_0): path=-, timing=+ | symptoms=mem_fence,barrier_hang | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.1,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.6833333333333333
+        },
+        "4": {
+          "standard_exact": 0.55,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.7499999999999999
+        },
+        "8": {
+          "standard_exact": 0.4,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.7333333333333334
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.8333333333333334
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1837,
+        "swarm_prior_prompt_tokens": 413
+      },
+      "retrain_sec": 0.865339994430542,
+      "retrain_final_bpt": 1.0189602300922056,
+      "elapsed_sec": 7.707404136657715
+    },
+    {
+      "episode": 15,
+      "phase": "phase5_unseen_8d",
+      "hidden_v_droop": true,
+      "hidden_cause_2": true,
+      "outcome_corrupt": true,
+      "fault": "kernel/read/async/local/race/hot",
+      "solo_exact_acc": 0.0,
+      "english_raw_bits_mean": 2996.235294117647,
+      "english_gzip_bits_mean": 2047.0588235294117,
+      "fixed_field_bits": 23.414088584683075,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 19.88235294117647,
+      "fixed_rank_bits_mean": 19.0,
+      "live_prior_bits_mean": 21.647058823529413,
+      "live_prior_theo_bits_mean": 20.6334308964394,
+      "fixed_rank_outcome_acc": 0.0,
+      "fixed_rank_outcome_bits": 4.99771218845324,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.0057315591136209,
+      "post_retrain_window_outcome_bits": 0.6902649630790756,
+      "individual_residual_norm": 0.14090967022307788,
+      "collective_residual_norm": 0.05162326220200099,
+      "fixed_rank_collective_residual_norm": 0.16743088454223196,
+      "residual_alignment": 0.12627356198544112,
+      "residual_coherence_z": 1.5105291386980728,
+      "mean_surprisal_bpt": 1.8700986925293417,
+      "collective_residual_vector": [
+        -0.0008864805593028155,
+        0.0034512984393709604,
+        -0.002045521239058044,
+        -0.0076505250249354695,
+        -0.03630349463015568,
+        -0.034773150342290116,
+        -0.007901486840529616
+      ],
+      "top_residual_axis": "pattern",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 19,
+      "current_causal_rank": 8,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0181",
+          "sim": 0.5320011551584463,
+          "summary": "Ep10 verified root cause (phase3_unseen): kernel/read/async/global/race/cold -> outcome_clean"
+        },
+        {
+          "record_id": "R0258",
+          "sim": 0.8142521501249755,
+          "summary": "Ep15 Agent 03 (zone_3): pattern=-, thermal=- | symptoms=hotspot_drift,lock_convoy | outcome_corrupt"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.55
+        },
+        "4": {
+          "standard_exact": 0.15,
+          "banned_exact": 0.15,
+          "banned_axis_acc": 0.7
+        },
+        "8": {
+          "standard_exact": 0.75,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.7666666666666668
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.8333333333333334
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 1.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 1.0
+      },
+      "round2": {
+        "english_board_exact_acc": 1.0,
+        "swarm_prior_exact_acc": 1.0,
+        "english_board_prompt_tokens": 1824,
+        "swarm_prior_prompt_tokens": 406
+      },
+      "retrain_sec": 0.8601350784301758,
+      "retrain_final_bpt": 1.0397150963983295,
+      "elapsed_sec": 7.668421268463135
+    },
+    {
+      "episode": 16,
+      "phase": "phase5_unseen_8d",
+      "hidden_v_droop": false,
+      "hidden_cause_2": false,
+      "outcome_corrupt": false,
+      "fault": "kernel/write/sync/global/race/cold",
+      "solo_exact_acc": 0.058823529411764705,
+      "english_raw_bits_mean": 3003.764705882353,
+      "english_gzip_bits_mean": 2047.5294117647059,
+      "fixed_field_bits": 23.7082062317419,
+      "fixed_field_bits_6d": 22.35526505527131,
+      "static_prior_bits_mean": 11.647058823529411,
+      "fixed_rank_bits_mean": 15.0,
+      "live_prior_bits_mean": 17.294117647058822,
+      "live_prior_theo_bits_mean": 16.283059947300615,
+      "fixed_rank_outcome_acc": 0.9411764705882353,
+      "fixed_rank_outcome_bits": 0.23628486480654623,
+      "live_outcome_acc": 1.0,
+      "live_outcome_bits": 0.015046542114142705,
+      "post_retrain_window_outcome_bits": 0.6505670966806444,
+      "individual_residual_norm": 0.12492946308877544,
+      "collective_residual_norm": 0.038614246806573334,
+      "fixed_rank_collective_residual_norm": 0.05589234994825377,
+      "residual_alignment": 0.08849303008178122,
+      "residual_coherence_z": 1.2744040861102646,
+      "mean_surprisal_bpt": 1.4313740414731644,
+      "collective_residual_vector": [
+        0.007803266024387807,
+        -0.005998868027327461,
+        -0.00871923492486466,
+        -0.02759571758491596,
+        -0.009070227925191921,
+        0.015013287840624886,
+        -0.015778661067419385
+      ],
+      "top_residual_axis": "scope",
+      "surprise_triggered": false,
+      "ontology_expanded_here": false,
+      "expanded_discovery": null,
+      "current_rank": 19,
+      "current_causal_rank": 8,
+      "priority_routed_axes": [],
+      "addressed_records": [
+        {
+          "record_id": "R0036",
+          "sim": 0.3447797314399158,
+          "summary": "Ep2 verified root cause (phase1_known): kernel/write/sync/local/deterministic/hot -> outcome_clean"
+        },
+        {
+          "record_id": "R0273",
+          "sim": 0.8459764693898143,
+          "summary": "Ep16 Agent 00 (zone_0): path=-, timing=+ | symptoms=mem_fence,link_flapping | outcome_clean"
+        }
+      ],
+      "relay": {
+        "1": {
+          "standard_exact": 0.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.5916666666666666
+        },
+        "4": {
+          "standard_exact": 0.3,
+          "banned_exact": 0.1,
+          "banned_axis_acc": 0.7666666666666666
+        },
+        "8": {
+          "standard_exact": 0.85,
+          "banned_exact": 0.3,
+          "banned_axis_acc": 0.8416666666666666
+        },
+        "17": {
+          "standard_exact": 1.0,
+          "banned_exact": 0.0,
+          "banned_axis_acc": 0.8333333333333334
+        }
+      },
+      "diagnosis_methods": {
+        "majority_vote_std": 1.0,
+        "descriptor_consensus_std": 1.0,
+        "micro_prior_std": 0.0,
+        "majority_vote_banned": 0.0,
+        "descriptor_consensus_banned": 0.0,
+        "micro_prior_banned": 0.0
+      },
+      "round2": {
+        "english_board_exact_acc": 0.75,
+        "swarm_prior_exact_acc": 0.75,
+        "english_board_prompt_tokens": 1828,
+        "swarm_prior_prompt_tokens": 406
+      },
+      "retrain_sec": 0.8446099758148193,
+      "retrain_final_bpt": 0.985885644565501,
+      "elapsed_sec": 7.736171245574951
+    }
+  ]
+}
